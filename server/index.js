@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFileSync, existsSync, statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve, extname, sep} from 'node:path';
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const data=name=>JSON.parse(readFileSync(new URL(`../data/${name}.json`,import.meta.url),'utf8'));
 const spaces=data('spaces'), services=data('services'), tariffs=data('tariffs');
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
